@@ -6,3 +6,4 @@
 - Catalyst 8000v, NETCONF : Could not open socket to devnetsandboxiosxec8k.cisco.com:830
 
 Les niveaux concernes sont realises en mode plan B (PLAN_B=1).
+- 26/12/2026 21:04 : Catalyst Center, connexion web et API refusee avec les identifiants affiches par la sandbox (Login Failed / 401 Unauthorized).
