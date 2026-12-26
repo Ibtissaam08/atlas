@@ -7,3 +7,4 @@
 
 Les niveaux concernes sont realises en mode plan B (PLAN_B=1).
 - 26/12/2026 21:04 : Catalyst Center, connexion web et API refusee avec les identifiants affiches par la sandbox (Login Failed / 401 Unauthorized).
+- 26/12/2026 22:21 : Catalyst 8000, RESTCONF en HTTP 404 et NETCONF impossible (Could not open socket, port 830). Plan B utilise.
