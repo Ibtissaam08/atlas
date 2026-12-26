@@ -40,22 +40,25 @@ def adresses(interface):
     return ", ".join(f"{a['ip']}/{a.get('netmask', '')}" for a in liste) or "-"
 
 
-def lire():
+ def lire():
     if PLAN_B:
+        print("[PLAN B - réponses enregistrées]")
         nom = next(iter(planb("restconf_hostname.json").values()))
-        print(f"Routeur : {nom}\n(liste des interfaces non fournie en plan B)")
-        return
-    r = requete("GET", "Cisco-IOS-XE-native:native/hostname")
-    r.raise_for_status()
-    print(f"Routeur : {next(iter(r.json().values()))}")
-    r = requete("GET", INTERFACES)
-    r.raise_for_status()
+        donnees = planb("restconf_interfaces.json")
+    else:
+        r = requete("GET", "Cisco-IOS-XE-native:native/hostname")
+        r.raise_for_status()
+        nom = next(iter(r.json().values()))
+        r = requete("GET", INTERFACES)
+        r.raise_for_status()
+        donnees = r.json()
+
+    print(f"Routeur : {nom}")
     modele = "{:<22} {:<32} {:<7} {}"
     print(modele.format("Interface", "Adresse", "Active", "Description"))
-    for i in r.json()[INTERFACES]["interface"]:
+    for i in donnees[INTERFACES]["interface"]:
         print(modele.format(i["name"], adresses(i), str(i.get("enabled")),
                             i.get("description", "-")))
-
 
 def creer():
     nom = nom_loopback()
