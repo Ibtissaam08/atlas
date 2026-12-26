@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.csv
+rapport_sante.md
+venv/
+
+.env
+venv/
+__pycache__/
+inventaire.csv
+rapport_sante.md
