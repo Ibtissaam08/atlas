@@ -9,3 +9,5 @@ venv/
 __pycache__/
 inventaire.csv
 rapport_sante.md
+
+etat_simulation.json
