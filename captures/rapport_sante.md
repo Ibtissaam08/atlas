@@ -1,8 +1,8 @@
-# État du campus Atlas · 26/12/2026 19:06
+# État du campus Atlas · 26/12/2026 22:26
 
 ## Alertes
 
-- Santé du réseau à 75, sous le seuil de 100
+- Santé du réseau à 75, sous le seuil de 80
 - Équipements injoignables : atlas-acc-02
 - 2 incident(s) actif(s) de priorité P1 ou P2
 
