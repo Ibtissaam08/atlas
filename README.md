@@ -83,3 +83,6 @@ Les parties concernées (Catalyst Center et routeur) sont réalisées en plan B.
 ## Preuves
 
 Les captures de chaque niveau sont dans `captures/`, les réponses aux questions dans `REPONSES.md`.
+
+## Tests (bonus)
+python -m pytest -v (mode plan B, sans reseau)
