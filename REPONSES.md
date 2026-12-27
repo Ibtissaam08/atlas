@@ -1,7 +1,7 @@
 # Réponses aux questions - Projet Atlas
 Ibtissam Ainzura - E52
 
-Remarque : Catalyst Center (connexion refusée) et le Catalyst 8000v (RESTCONF 404, NETCONF injoignable) étaient en panne le 26/12/2026. Voir README.md. Les réponses qui les concernent s'appuient sur les données du plan B ou sur la documentation, et le précisent.
+Remarque : le 26/12/2026, Catalyst Center (connexion refusée sur sandboxdnac2) et le Catalyst 8000v (RESTCONF 404, NETCONF injoignable) étaient en panne. Le 27/12/2026, Catalyst Center a fonctionné à l'adresse sandboxdnac.cisco.com : les niveaux 0 à 2 ont été testés en réel. Le routeur reste en plan B. Voir README.md.
 
 ## Niveau 0 - Postman
 
@@ -12,7 +12,7 @@ POST. On envoie des identifiants pour faire créer un nouveau jeton par le serve
 Dans l'en-tête `X-Auth-Token`. Après expiration (environ 1 heure sur Catalyst Center), la requête est refusée avec 401 : il faut redemander un jeton.
 
 **3. Combien d'équipements ? Lesquels sont injoignables ?**
-5 équipements. Un seul est injoignable : `atlas-acc-02` (données du plan B).
+4 équipements sur la sandbox réelle (`sw1` à `sw4`), tous joignables (Reachable). Les données du plan B en contenaient 5, avec `atlas-acc-02` injoignable.
 
 **4. Quel code sans jeton, et que signifie-t-il ?**
 401 Unauthorized : le serveur ne sait pas qui fait la demande, l'authentification manque ou est invalide.
@@ -28,13 +28,13 @@ Dans l'en-tête `X-Auth-Token`. Après expiration (environ 1 heure sur Catalyst 
 La clé `response`. Champs : `hostname`, `managementIpAddress`, `softwareVersion`.
 
 ### Preuve : une requête réussie, partie par partie
-Le jeton Catalyst Center n'a pas pu être obtenu (panne). La requête réussie présentée est la connexion à l'APIC (capture `n0_apic_200`).
+Obtention du jeton Catalyst Center (capture `n0_jeton_reel`).
 - Méthode : POST
-- URL : `https://sandboxapicdc.cisco.com/api/aaaLogin.json`
-- En-tête : `Content-Type: application/json`
-- Corps envoyé : `aaaUser` avec `name` et `pwd` (mot de passe non reproduit)
+- URL : `https://sandboxdnac.cisco.com/dna/system/api/v1/auth/token`
+- En-tête : `Authorization: Basic ...` (généré à partir de l'identifiant et du mot de passe)
+- Corps envoyé : aucun
 - Code : 200 OK
-- Corps reçu : `imdata` → `aaaLogin` → `attributes` → `token`
+- Corps reçu : `Token` (le jeton, ensuite envoyé dans `X-Auth-Token`)
 
 ## Niveau 1 - Inventaire
 
