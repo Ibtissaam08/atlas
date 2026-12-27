@@ -86,3 +86,6 @@ Les captures de chaque niveau sont dans `captures/`, les réponses aux questions
 
 ## Tests (bonus)
 python -m pytest -v (mode plan B, sans reseau)
+
+## Bonus Webex
+python atlas.py sante puis python webex.py (variable WEBEX_TOKEN dans .env)
