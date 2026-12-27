@@ -89,3 +89,6 @@ python -m pytest -v (mode plan B, sans reseau)
 
 ## Bonus Webex
 python atlas.py sante puis python webex.py (variable WEBEX_TOKEN dans .env)
+
+## Catalyst Center en reel (27/12/2026)
+La sandbox https://sandboxdnac.cisco.com (adresse des Instructions) a fonctionne : niveaux 0 a 2 testes en reel. La panne du 26/12 concernait l'adresse sandboxdnac2.
