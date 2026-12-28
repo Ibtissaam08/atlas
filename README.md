@@ -74,11 +74,17 @@ Les objets sont supprimés à la fin de chaque séance.
 
 ## Pannes des sandboxes (26/12/2026)
 
-- Catalyst Center : connexion web et API refusée avec les identifiants affichés par la sandbox (Login Failed / 401 Unauthorized), constatée à 21:04.
-- Catalyst 8000, RESTCONF : `HTTP 404` sur `GET /restconf/data/Cisco-IOS-XE-native:native/hostname`, confirmée à 22:21.
-- Catalyst 8000, NETCONF : `Could not open socket to devnetsandboxiosxec8k.cisco.com:830`, confirmée à 22:21.
+## Catalyst Center : utilisé en réel (27/12/2026)
 
-Les parties concernées (Catalyst Center et routeur) sont réalisées en plan B. ACI a été utilisé en réel.
+La sandbox a fonctionné à l'adresse `https://sandboxdnac.cisco.com` (indiquée dans les Instructions). Les niveaux 0 à 2 ont été testés en réel : jeton obtenu (200 OK), 4 équipements (`sw1` à `sw4`), rapport de santé (score 100).
+
+## Pannes des sandboxes
+
+- 26/12/2026, 21:04, Catalyst Center : connexion refusée à l'adresse `sandboxdnac2.cisco.com` (Login Failed / 401). Résolu le lendemain avec la bonne adresse.
+- 26/12/2026, 22:21, Catalyst 8000, RESTCONF : `HTTP 404` sur `GET /restconf/data/Cisco-IOS-XE-native:native/hostname`.
+- 26/12/2026, 22:21, Catalyst 8000, NETCONF : `Could not open socket to devnetsandboxiosxec8k.cisco.com:830`.
+
+Seul le routeur reste réalisé en plan B. Catalyst Center et ACI ont été utilisés en réel.
 
 ## Preuves
 
@@ -90,5 +96,4 @@ python -m pytest -v (mode plan B, sans reseau)
 ## Bonus Webex
 python atlas.py sante puis python webex.py (variable WEBEX_TOKEN dans .env)
 
-## Catalyst Center en reel (27/12/2026)
-La sandbox https://sandboxdnac.cisco.com (adresse des Instructions) a fonctionne : niveaux 0 a 2 testes en reel. La panne du 26/12 concernait l'adresse sandboxdnac2.
+ 
