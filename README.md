@@ -97,3 +97,6 @@ python -m pytest -v (mode plan B, sans reseau)
 python atlas.py sante puis python webex.py (variable WEBEX_TOKEN dans .env)
 
  
+## Livrables en ligne
+- [Video de demonstration](https://drive.google.com/file/d/1T3N5JV4QQ41jyaZAJ4ZeCGcjapid0u6m/view?usp=sharing)
+- [Rapport du projet](https://drive.google.com/file/d/1Aq5IG0jjhNQpIoAhwWrSc7u0oXU7TFxq/view?usp=sharing)
